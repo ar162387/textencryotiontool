@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Encryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Text Encryption Tool</h1>
+            <p class="subtitle">Secure your messages with various encryption algorithms</p>
+        </header>
+
+        <div class="card">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="encrypt">
+                    <span class="icon">🔒</span> Encrypt
+                </button>
+                <button class="mode-btn" data-mode="decrypt">
+                    <span class="icon">🔓</span> Decrypt
+                </button>
+            </div>
+
+            <form id="cryptoForm">
+                <div class="form-group">
+                    <label for="inputText">
+                        <span id="inputLabel">Enter Text to Encrypt:</span>
+                    </label>
+                    <textarea 
+                        id="inputText" 
+                        placeholder="Type your message here..." 
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="algorithm">Select Algorithm:</label>
+                    <select id="algorithm" required>
+                        <option value="">-- Choose an algorithm --</option>
+                        <option value="caesar">Caesar Cipher (Shift 3)</option>
+                        <option value="aes">AES (Advanced Encryption Standard)</option>
+                        <option value="des">3DES (Triple DES)</option>
+                        <option value="base64">Base64 Encoding</option>
+                        <option value="sha256" class="hash-option">SHA-256 (Hash - Encryption Only)</option>
+                        <option value="md5" class="hash-option">MD5 (Hash - Encryption Only)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="keyGroup">
+                    <label for="secretKey">
+                        Secret Key (Optional - for AES/DES):
+                    </label>
+                    <input 
+                        type="password" 
+                        id="secretKey" 
+                        placeholder="Leave empty for default key"
+                    >
+                    <small class="hint">💡 Use a custom key for better security. Remember it for decryption!</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="icon">🔒</span>
+                        <span id="btnText">Encrypt</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="clearBtn">
+                        <span class="icon">🗑️</span> Clear All
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card result-card" id="resultCard" style="display: none;">
+            <div class="result-header">
+                <h3>
+                    <span class="icon">✨</span>
+                    <span id="resultTitle">Result</span>
+                </h3>
+                <button class="btn btn-copy" id="copyBtn">
+                    <span class="icon">📋</span> Copy
+                </button>
+            </div>
+            <div class="result-content">
+                <textarea 
+                    id="resultText" 
+                    readonly 
+                    rows="6"
+                    placeholder="Your result will appear here..."
+                ></textarea>
+            </div>
+            <div class="result-info" id="resultInfo"></div>
+        </div>
+
+        <div class="alert" id="alert" style="display: none;"></div>
+
+        <footer>
+            <div class="info-section">
+                <h3>📚 Algorithm Information</h3>
+                <div class="algorithm-info">
+                    <div class="algo-card">
+                        <h4>Caesar Cipher</h4>
+                        <p>Classical substitution cipher that shifts letters by 3 positions. Simple but weak.</p>
+                    </div>
+                    <div class="algo-card">
+                        <h4>AES</h4>
+                        <p>Industry-standard symmetric encryption. Highly secure and widely used.</p>
+                    </div>
+                    <div class="algo-card">
+                        <h4>3DES</h4>
+                        <p>Triple Data Encryption Standard. More secure than original DES.</p>
+                    </div>
+                    <div class="algo-card">
+                        <h4>Base64</h4>
+                        <p>Encoding scheme (not encryption). Converts binary data to ASCII text.</p>
+                    </div>
+                    <div class="algo-card">
+                        <h4>SHA-256</h4>
+                        <p>Cryptographic hash function. One-way only - cannot be decrypted.</p>
+                    </div>
+                    <div class="algo-card">
+                        <h4>MD5</h4>
+                        <p>Message Digest algorithm. One-way hash - useful for checksums.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
